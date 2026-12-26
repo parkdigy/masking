@@ -129,11 +129,23 @@ function maskingBatch(data, names) {
     if (names.personalNo)
         maskData('personalNo', maskingPersonalNo);
     return newData;
-}var index = {
+}const maskingBankAccountNumber = (v) => {
+    const digitCount = (v.match(/[0-9]/g) || []).length;
+    const visibleCount = Math.floor(digitCount / 3);
+    const visibleStart = Math.ceil(visibleCount / 2);
+    const visibleEnd = Math.floor(visibleCount / 2);
+    let digitIndex = 0;
+    return v.replace(/[0-9]/g, (digit) => {
+        const index = digitIndex;
+        digitIndex += 1;
+        return index < visibleStart || index >= digitCount - visibleEnd ? digit : '*';
+    });
+};var index = {
     batch: maskingBatch,
+    bankAccountNumber: maskingBankAccountNumber,
     businessNo: maskingBusinessNo,
     email: maskingEmail,
     name: maskingName,
     personalNo: maskingPersonalNo,
     telNo: maskingTelNo,
-};export{index as default,maskingBatch,maskingBusinessNo,maskingEmail,maskingName,maskingPersonalNo,maskingTelNo};
+};export{index as default,maskingBankAccountNumber,maskingBatch,maskingBusinessNo,maskingEmail,maskingName,maskingPersonalNo,maskingTelNo};

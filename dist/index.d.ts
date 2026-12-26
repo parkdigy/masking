@@ -1,4 +1,5 @@
 export * from './maskingBatch';
+export * from './maskingBankAccountNumber';
 export * from './maskingBusinessNo';
 export * from './maskingEmail';
 export * from './maskingName';
@@ -12,6 +13,7 @@ import maskingPersonalNo from './maskingPersonalNo';
 import maskingTelNo from './maskingTelNo';
 declare const _default: {
     batch: typeof maskingBatch;
+    bankAccountNumber: (v: string) => string;
     businessNo: typeof maskingBusinessNo;
     email: typeof maskingEmail;
     name: typeof maskingName;
